@@ -1,0 +1,937 @@
+/* =====================================================================
+   PORTFOLIO : Alexandra Ruiz · Élève ingénieure (ENSC / Bordeaux INP)
+   Feuille de styles unique, partagée par toutes les pages.
+   Reprise FIDÈLE de la maquette : fond bleu azur sur toutes les pages,
+   barre de navigation beige à icônes, grands titres sérif bleu clair
+   soulignés, cartes beige : le tout enrichi (accessibilité AAA,
+   animations CSS sans JavaScript, responsive).
+   ---------------------------------------------------------------------
+   Sommaire
+     01. Polices (Luciole + sérif d'affichage)
+     02. Variables de design
+     03. Réinitialisation & base
+     04. Accessibilité (skip-link, sr-only, focus)
+     05. Typographie & titres
+     06. Mise en page (conteneur, sections, grilles)
+     07. Liens & boutons
+     08. En-tête : barre de navigation beige à icônes (sans JS)
+     09. Accueil (héro + grille de navigation à icônes)
+     10. Cartes beige
+     11. Compétences (cartes, puces, jauges, langues)
+     12. Timeline (formation)
+     13. Expériences (sur fond azur)
+     14. Projets (catégories « porte-document » + cartes)
+     15. Cognitique & À propos
+     16. Moi (sports + voyages)
+     17. Contact
+     18. Témoignages
+     19. Pied de page
+     20. Icônes
+     21. Animations (apparition, soulignement, parallaxe)
+     22. Responsive
+     23. Impression
+   ===================================================================== */
+
+
+/* =====================================================================
+   01. POLICES
+   « Luciole » (conçue pour les malvoyants) pour TOUT le texte de lecture.
+   Les fichiers se placent dans assets/fonts/ (voir le README). À défaut,
+   une pile de secours lisible prend le relais.
+   Les grands TITRES utilisent un sérif classique pour reproduire la
+   maquette ; pour revenir au tout-Luciole, il suffit de mettre
+   --font-display: var(--font-body).
+   ===================================================================== */
+@font-face{font-family:"Luciole";src:url("assets/fonts/Luciole-Regular.woff2") format("woff2"),url("assets/fonts/Luciole-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Luciole";src:url("assets/fonts/Luciole-Bold.woff2") format("woff2"),url("assets/fonts/Luciole-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Luciole";src:url("assets/fonts/Luciole-Italic.woff2") format("woff2"),url("assets/fonts/Luciole-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Luciole";src:url("assets/fonts/Luciole-BoldItalic.woff2") format("woff2"),url("assets/fonts/Luciole-BoldItalic.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
+
+
+/* =====================================================================
+   02. VARIABLES DE DESIGN
+   ===================================================================== */
+:root{
+  /* Palette de marque */
+  --navy:#1E4966;
+  --beige:#EBE9E1;
+  --sky:#D1F1FA;
+
+  /* Nuances dérivées (mêmes teintes) */
+  --navy-deep:#163a52;
+  --navy-darker:#0f2a3c;
+  --navy-soft:#2c5f81;
+  --beige-2:#E2DFD4;
+  --sky-soft:#E7F7FC;
+  --cream:#F3F1EA;
+
+  /* Rôles */
+  --bg:var(--navy);
+  --text:#F1EFE8;          /* corps sur azur (AAA ~7.3:1) */
+  --text-soft:#D7E2E9;     /* secondaire sur azur */
+  --title:#D1F1FA;         /* titres sérif bleu clair */
+  --link:#D1F1FA;
+
+  --card-bg:var(--beige);
+  --card-bg-2:#F1EFE7;
+  --card-text:#1E4966;     /* navy sur beige (AAA ~7.8:1) */
+  --card-text-soft:#274d64;
+  --card-head:#163a52;
+
+  /* Bordures & focus */
+  --border-light:rgba(235,233,225,.18);
+  --border-card:rgba(30,73,102,.14);
+  --focus-on-dark:#D1F1FA;
+  --focus-on-light:#1E4966;
+
+  /* Ombres */
+  --shadow:0 16px 40px rgba(8,22,32,.35), 0 4px 12px rgba(8,22,32,.22);
+  --shadow-soft:0 8px 24px rgba(8,22,32,.28);
+  --shadow-card:0 14px 34px rgba(8,22,32,.30);
+
+  /* Rayons (cartes très arrondies façon maquette) */
+  --r-sm:12px;
+  --r:18px;
+  --r-lg:28px;
+  --r-xl:40px;
+  --r-pill:999px;
+
+  /* Rythme */
+  --container:1180px;
+  --container-narrow:920px;
+  --gutter:clamp(1.1rem,4vw,2.2rem);
+  --section-y:clamp(3rem,7vw,5.5rem);
+
+  /* Typo */
+  --font-body:"Luciole","Atkinson Hyperlegible",Verdana,Tahoma,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Cormorant Garamond","Playfair Display",Georgia,"Times New Roman",serif;
+
+  --t-fast:.18s ease;
+  --t:.28s cubic-bezier(.2,.7,.3,1);
+}
+
+
+/* =====================================================================
+   03. RÉINITIALISATION & BASE
+   ===================================================================== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  font-size:clamp(1.02rem,.5vw + .92rem,1.14rem);
+  line-height:1.7;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+img,svg,picture{max-width:100%;display:block}
+img{height:auto}
+a{color:var(--link)}
+ul,ol{padding-left:1.2em}
+p{text-wrap:pretty}
+::selection{background:var(--sky);color:var(--navy)}
+
+
+/* =====================================================================
+   04. ACCESSIBILITÉ
+   ===================================================================== */
+.skip-link{
+  position:absolute;left:1rem;top:-4rem;z-index:1000;
+  background:var(--beige);color:var(--navy);
+  padding:.8rem 1.2rem;border-radius:var(--r-sm);
+  font-weight:700;box-shadow:var(--shadow);transition:top var(--t);
+}
+.skip-link:focus{top:1rem}
+
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+:focus-visible{outline:3px solid var(--focus-on-dark);outline-offset:3px;border-radius:6px}
+/* Sur les zones claires (barre beige, cartes beige) : focus bleu azur */
+.navbar :focus-visible,
+.card :focus-visible,
+.t-card :focus-visible,
+.proj-card :focus-visible{outline-color:var(--focus-on-light)}
+
+@media (forced-colors:active){
+  .card,.navbar,.t-card,.proj-card{border:1px solid CanvasText}
+}
+
+
+/* =====================================================================
+   05. TYPOGRAPHIE & TITRES
+   ===================================================================== */
+:where(h1,h2,h3,h4,h5,h6){margin:0;line-height:1.15;color:var(--text)}
+
+/* Grand titre de page : sérif, bleu clair, souligné (façon maquette) */
+.page-title{
+  font-family:var(--font-display);
+  font-weight:600;
+  color:var(--title);
+  font-size:clamp(2.6rem,6vw + 1rem,4.6rem);
+  line-height:1.04;
+  letter-spacing:.005em;
+  display:inline-block;
+  padding-bottom:.18em;
+  border-bottom:4px solid var(--sky);
+}
+.hero-name{
+  font-family:var(--font-display);
+  font-weight:600;
+  color:var(--title);
+  font-size:clamp(2.8rem,7vw + 1rem,5.4rem);
+  line-height:1.02;
+  letter-spacing:.01em;
+}
+
+/* Titres internes (dans les cartes / sections) en Luciole gras navy/clair */
+.card-title{
+  font-weight:700;
+  color:var(--card-head);
+  font-size:clamp(1.5rem,2vw + 1rem,2.1rem);
+  margin-bottom:.5rem;
+  line-height:1.12;
+}
+.section-sub{
+  font-family:var(--font-display);
+  font-weight:600;
+  color:var(--text);
+  font-size:1rem;
+}
+.lead{font-size:clamp(1.08rem,.7vw + 1rem,1.32rem);color:var(--text-soft);max-width:62ch}
+.uppercase-head{
+  text-transform:uppercase;letter-spacing:.12em;font-weight:700;
+  color:var(--sky);font-size:clamp(1rem,.6vw + .9rem,1.18rem);
+}
+.muted{color:var(--text-soft)}
+.note{font-size:.85rem;color:var(--text-soft);font-style:italic}
+.text-center{text-align:center}
+.center{margin-inline:auto}
+
+
+/* =====================================================================
+   06. MISE EN PAGE
+   ===================================================================== */
+.container{width:100%;max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.container.narrow{max-width:var(--container-narrow)}
+.section{padding-block:var(--section-y)}
+.section.tight{padding-block:clamp(2rem,4vw,3rem)}
+
+.grid{display:grid;gap:clamp(1rem,2.5vw,1.7rem)}
+.grid-2{grid-template-columns:1fr}
+.grid-3{grid-template-columns:1fr}
+
+.stack>*+*{margin-top:1rem}
+.mt-2{margin-top:1.3rem}
+.mt-3{margin-top:2rem}
+
+
+/* =====================================================================
+   07. LIENS & BOUTONS
+   ===================================================================== */
+/* Lien souligné animé bleu clair (style maquette) */
+.link{
+  color:var(--link);font-weight:700;text-decoration:none;
+  position:relative;display:inline-flex;align-items:center;gap:.45rem;
+}
+.link::after{
+  content:"";position:absolute;left:0;right:0;bottom:-.16em;height:2px;
+  background:currentColor;transform:scaleX(1);transform-origin:left;transition:transform var(--t);
+}
+.link:hover::after,.link:focus-visible::after{transform:scaleX(.0);transform-origin:right}
+.link .icon{width:1.05em;height:1.05em}
+
+/* Boutons (usage parcimonieux) */
+.btn{
+  --bg:var(--sky);--fg:#11303f;
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.8rem 1.4rem;border-radius:var(--r-pill);
+  font-weight:700;text-decoration:none;color:var(--fg);background:var(--bg);
+  border:2px solid transparent;cursor:pointer;box-shadow:var(--shadow-soft);
+  transition:transform var(--t),box-shadow var(--t),background var(--t);
+}
+.btn .icon{width:1.2em;height:1.2em}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow)}
+.btn--sky{--bg:var(--sky);--fg:#11303f}
+.btn--sky:hover{--bg:#bfeafa}
+.btn--beige{--bg:var(--beige);--fg:#1E4966}
+.btn--ghost{background:transparent;color:#fff;border-color:rgba(235,233,225,.45);box-shadow:none}
+.btn--ghost:hover{background:rgba(235,233,225,.10);border-color:var(--sky)}
+.btn-row{display:flex;flex-wrap:wrap;gap:.9rem}
+
+
+/* =====================================================================
+   08. EN-TÊTE : BARRE DE NAVIGATION BEIGE À ICÔNES (sans JavaScript)
+   ===================================================================== */
+.site-header{position:sticky;top:0;z-index:100;padding:.7rem 0}
+.navbar{
+  background:var(--beige);
+  border-radius:var(--r-xl);
+  box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:.4rem 1rem;
+  padding:.7rem clamp(.8rem,2vw,1.6rem);
+  flex-wrap:wrap;justify-content:center;
+}
+.nav-home{
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--navy);padding:.3rem .5rem;border-radius:var(--r);text-decoration:none;
+  transition:transform var(--t),color var(--t);
+}
+.nav-home .icon{width:2.4rem;height:2.4rem}
+.nav-home:hover{transform:translateY(-2px)}
+.nav-items{
+  list-style:none;margin:0;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem clamp(.6rem,1.6vw,1.4rem);
+  flex:1;
+}
+.nav-link{
+  display:inline-flex;flex-direction:column;align-items:center;gap:.35rem;
+  text-decoration:none;color:var(--navy);font-weight:700;font-size:.92rem;
+  padding:.25rem .35rem;border-radius:var(--r);
+  transition:transform var(--t);
+}
+.nav-ico{
+  width:46px;height:46px;border-radius:50%;
+  background:var(--navy);color:var(--beige);
+  display:grid;place-items:center;
+  transition:transform var(--t),box-shadow var(--t),background var(--t);
+}
+.nav-ico .icon{width:24px;height:24px}
+.nav-link:hover .nav-ico,.nav-link:focus-visible .nav-ico{transform:translateY(-3px);box-shadow:var(--shadow-soft)}
+.nav-label{position:relative}
+.nav-label::after{
+  content:"";position:absolute;left:0;right:0;bottom:-3px;height:2px;background:var(--navy);
+  transform:scaleX(0);transform-origin:right;transition:transform var(--t);
+}
+.nav-link:hover .nav-label::after,.nav-link:focus-visible .nav-label::after{transform:scaleX(1);transform-origin:left}
+.nav-link[aria-current="page"] .nav-ico{background:var(--navy-soft);box-shadow:0 0 0 3px rgba(30,73,102,.18)}
+.nav-link[aria-current="page"] .nav-label::after{transform:scaleX(1)}
+
+
+/* =====================================================================
+   09. ACCUEIL (héro + grille de navigation à icônes)
+   ===================================================================== */
+.home-hero{padding-block:clamp(2rem,6vw,4.5rem) clamp(1rem,3vw,2rem)}
+.home-hero__inner{
+  display:grid;gap:clamp(1.6rem,5vw,3rem);align-items:center;
+  grid-template-columns:1fr;
+}
+.home-portrait{justify-self:center;max-width:min(74vw,340px)}
+.home-portrait img{width:100%;border-radius:var(--r-lg)}
+.home-cv-link{margin-top:1rem;display:flex;justify-content:center}
+.home-hero__text{text-align:center}
+.home-arrow{margin:1.2rem auto;width:clamp(70px,9vw,104px);height:auto;color:var(--sky);display:block;
+  stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.home-role{
+  display:block;color:var(--sky);font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  font-size:clamp(.86rem,.5vw + .76rem,1.08rem);line-height:1.5;
+}
+
+/* Grille des 6 entrées à icônes */
+.hub{
+  display:grid;gap:clamp(2rem,5vw,3.2rem) clamp(1rem,4vw,2rem);
+  grid-template-columns:repeat(2,1fr);
+  text-align:center;
+}
+.hub-item{display:flex;flex-direction:column;align-items:center;gap:1rem;text-decoration:none}
+.hub-ico{
+  width:clamp(92px,14vw,118px);height:clamp(92px,14vw,118px);border-radius:50%;
+  background:var(--beige);color:var(--navy);
+  display:grid;place-items:center;box-shadow:var(--shadow-soft);
+  transition:transform var(--t),box-shadow var(--t);
+}
+.hub-ico .icon{width:48%;height:48%}
+.hub-item:hover .hub-ico,.hub-item:focus-visible .hub-ico{transform:translateY(-5px) scale(1.03);box-shadow:var(--shadow)}
+.hub-label{
+  color:var(--sky);font-weight:700;font-size:clamp(1.02rem,.6vw + .9rem,1.2rem);
+  position:relative;line-height:1.3;
+}
+.hub-label span{position:relative;background:linear-gradient(currentColor,currentColor) left bottom / 100% 2px no-repeat;padding-bottom:2px}
+.hub-item:hover .hub-label span{background-size:0% 2px}
+
+
+/* =====================================================================
+   10. CARTES BEIGE
+   ===================================================================== */
+.card{
+  background:var(--card-bg);color:var(--card-text);
+  border-radius:var(--r-xl);
+  padding:clamp(1.4rem,3vw,2.1rem);
+  box-shadow:var(--shadow-card);
+  transition:transform var(--t),box-shadow var(--t);
+  height:100%;
+}
+.card:hover,.card:focus-within{transform:translateY(-5px)}
+.card :where(h2,h3,h4){color:var(--card-head)}
+.card p{color:var(--card-text-soft)}
+.card a:not(.btn){color:var(--navy);font-weight:700}
+
+/* Liste à puces (navy sur beige) */
+.list{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.list li{position:relative;padding-left:1.3rem;line-height:1.5;color:var(--card-text)}
+.list li::before{content:"";position:absolute;left:.1rem;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--navy)}
+/* Liste à puces sur fond azur (texte clair) */
+.list-light{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.list-light li{position:relative;padding-left:1.4rem;line-height:1.55;color:var(--text)}
+.list-light li::before{content:"";position:absolute;left:.15rem;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sky)}
+
+
+/* =====================================================================
+   11. COMPÉTENCES
+   ===================================================================== */
+.skills-grid{display:grid;gap:clamp(1.1rem,2.5vw,1.7rem);grid-template-columns:1fr}
+
+/* Chips technologies */
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.38rem .8rem;border-radius:var(--r-pill);
+  background:#fff;border:1px solid var(--border-card);color:var(--navy);font-weight:700;font-size:.92rem;
+}
+.chip .lvl{font-weight:400;color:var(--card-text-soft);font-size:.85em}
+
+/* Jauges de niveau */
+.bars{display:grid;gap:.9rem}
+.bar__head{display:flex;justify-content:space-between;gap:1rem;font-weight:700;margin-bottom:.32rem;color:var(--card-text)}
+.bar__head .pct{color:var(--card-text-soft)}
+.bar__track{height:10px;border-radius:var(--r-pill);background:rgba(30,73,102,.16);overflow:hidden}
+.bar__fill{display:block;height:100%;border-radius:inherit;width:var(--val,60%);background:linear-gradient(90deg,var(--navy-soft),var(--navy))}
+
+/* Langues (segments CEFR) */
+.lang{display:grid;gap:.8rem}
+.lang__row{display:grid;grid-template-columns:1fr auto;gap:.4rem 1rem;align-items:center}
+.lang__name{font-weight:700;color:var(--card-text)}
+.lang__name small{font-weight:400;color:var(--card-text-soft)}
+.cefr{display:inline-flex;gap:.25rem}
+.cefr span{width:1.5rem;height:.55rem;border-radius:3px;background:rgba(30,73,102,.18)}
+.cefr span.on{background:var(--navy)}
+
+
+/* =====================================================================
+   12. TIMELINE (formation)
+   La page Formation réutilise désormais la même timeline que la page
+   Expériences (les classes .tl-… définies plus bas). On garde juste le
+   style de carte .t-card, encore utilisé par l'impression. */
+.t-card{
+  background:var(--card-bg);color:var(--card-text);border-radius:var(--r-xl);
+  padding:clamp(1.2rem,3vw,1.8rem);box-shadow:var(--shadow-card);
+  transition:transform var(--t);
+}
+.t-card:hover{transform:translateX(4px)}
+.t-card h3{color:var(--card-head);font-size:clamp(1.1rem,1vw + .9rem,1.35rem);margin-bottom:.5rem;line-height:1.3}
+.t-card .list li{color:var(--card-text)}
+
+
+/* =====================================================================
+   13. EXPÉRIENCES (texte clair sur fond azur)
+   ===================================================================== */
+.xp{display:grid;gap:clamp(1.8rem,4vw,2.8rem)}
+.xp-item{display:grid;grid-template-columns:120px 1fr;gap:1.4rem;align-items:start}
+.xp-period{color:var(--sky);font-weight:700;text-align:right;padding-top:.15rem;line-height:1.25}
+.xp-period small{display:block;color:var(--text-soft);font-weight:400;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase}
+.xp-body h3{margin-bottom:.7rem}
+.xp-callout{
+  display:inline-flex;align-items:center;gap:.5rem;margin-top:.8rem;
+  padding:.35rem .8rem;border-radius:var(--r-pill);
+  background:rgba(209,241,250,.12);border:1px solid rgba(209,241,250,.3);
+  color:var(--text);font-weight:700;font-size:.85rem;
+}
+.xp-callout .icon{width:1.1em;height:1.1em;color:var(--sky)}
+
+
+/* =====================================================================
+   14. PROJETS (catégories « porte-document » + cartes)
+   ===================================================================== */
+.proj-grid{display:grid;gap:clamp(1.4rem,3vw,2rem);grid-template-columns:1fr}
+.proj-cat{display:grid;grid-template-columns:1fr;gap:1rem}
+.proj-cat__head{display:flex;align-items:center;gap:1rem}
+.case-ico{
+  width:64px;height:64px;border-radius:18px;flex:none;
+  background:var(--beige);color:var(--navy);display:grid;place-items:center;box-shadow:var(--shadow-soft);
+}
+.case-ico .icon{width:32px;height:32px}
+.proj-cat__head h3{color:var(--sky);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:1.04rem;line-height:1.2}
+.proj-cat__head .count{margin-left:auto;font-size:.8rem;font-weight:700;color:var(--text-soft);
+  background:rgba(235,233,225,.1);border:1px solid var(--border-light);border-radius:var(--r-pill);padding:.18rem .7rem}
+.proj-card{background:var(--card-bg);color:var(--card-text);border-radius:var(--r-lg);
+  padding:clamp(1.1rem,2.5vw,1.5rem);box-shadow:var(--shadow-card)}
+.proj-list{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.proj-list>li{padding-bottom:.9rem;border-bottom:1px solid rgba(30,73,102,.12)}
+.proj-list>li:last-child{padding-bottom:0;border-bottom:0}
+.proj-list h4{color:var(--card-head);text-transform:uppercase;letter-spacing:.03em;font-size:.96rem;line-height:1.3;margin-bottom:.3rem}
+.proj-list p{color:var(--card-text-soft);font-size:.92rem;margin:0}
+.tags{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.tag{font-size:.76rem;font-weight:700;padding:.12rem .5rem;border-radius:var(--r-pill);background:rgba(30,73,102,.08);color:var(--navy);border:1px solid var(--border-card)}
+
+
+/* =====================================================================
+   15. COGNITIQUE & À PROPOS
+   ===================================================================== */
+.def-grid{display:grid;gap:clamp(1rem,2.5vw,1.6rem);grid-template-columns:1fr}
+.feature{background:var(--card-bg);color:var(--card-text);border-radius:var(--r-lg);
+  padding:clamp(1.2rem,3vw,1.6rem);box-shadow:var(--shadow-card);display:flex;flex-direction:column;gap:.7rem;
+  transition:transform var(--t)}
+.feature:hover{transform:translateY(-4px)}
+.feature .badge{width:54px;height:54px;border-radius:16px;background:var(--navy);color:var(--sky);display:grid;place-items:center}
+.feature .badge .icon{width:28px;height:28px}
+.feature h3{color:var(--card-head);font-size:1.12rem}
+.feature p{color:var(--card-text-soft);font-size:.95rem;margin:0}
+
+.thanks{background:var(--card-bg);color:var(--card-text);border-radius:var(--r-xl);box-shadow:var(--shadow-card);
+  padding:clamp(1.6rem,4vw,2.4rem);text-align:center}
+.thanks h2{color:var(--card-head);font-family:var(--font-display);font-weight:600;font-size:clamp(1.6rem,2vw + 1rem,2.2rem)}
+
+
+/* =====================================================================
+   16. MOI (sports + voyages)
+   ===================================================================== */
+.sports-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,3vw,1.6rem)}
+.sport{text-align:center;padding:1.4rem 1rem;border-radius:var(--r-lg);
+  background:rgba(235,233,225,.07);border:1px solid var(--border-light);transition:transform var(--t),background var(--t)}
+.sport:hover{transform:translateY(-5px);background:rgba(209,241,250,.1)}
+.sport .emblem{width:84px;height:84px;margin:0 auto .8rem;display:grid;place-items:center;color:var(--beige)}
+.sport .emblem .icon{width:100%;height:100%}
+.sport b{display:block;color:#fff;font-size:1.05rem}
+.sport small{color:var(--text-soft)}
+
+.globe-wrap{display:grid;place-items:center;margin-block:clamp(1.4rem,4vw,2.4rem)}
+.globe{width:min(82vw,440px);height:auto}
+
+
+/* =====================================================================
+   17. CONTACT
+   ===================================================================== */
+.contact-grid{display:grid;gap:clamp(1.4rem,4vw,2.4rem);grid-template-columns:1fr;align-items:center}
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(1rem,2.5vw,1.5rem)}
+.contact-item{display:flex;align-items:center;gap:1.1rem;text-decoration:none;color:var(--text);
+  transition:transform var(--t)}
+.contact-item:hover,.contact-item:focus-visible{transform:translateX(5px)}
+.contact-ico{width:58px;height:58px;flex:none;color:var(--beige);display:grid;place-items:center}
+.contact-ico .icon{width:42px;height:42px}
+.contact-item .val{font-size:clamp(1.05rem,.7vw + .9rem,1.3rem);font-weight:700;color:var(--text);word-break:break-word}
+.contact-item:hover .val{color:var(--sky)}
+
+.vcard{background:var(--card-bg);color:var(--card-text);border-radius:var(--r-xl);box-shadow:var(--shadow-card);
+  padding:clamp(1.4rem,3vw,2rem);text-align:center}
+.vcard img{width:130px;height:130px;border-radius:50%;margin:0 auto 1rem;border:4px solid rgba(30,73,102,.18)}
+.vcard h2{color:var(--card-head)}
+.badge-avail{display:inline-flex;align-items:center;gap:.5rem;margin:1rem 0;padding:.35rem .85rem;border-radius:var(--r-pill);
+  background:#fff;border:1px solid var(--border-card);color:var(--navy);font-weight:700;font-size:.88rem}
+.badge-avail .dot{width:9px;height:9px;border-radius:50%;background:var(--navy)}
+
+
+/* =====================================================================
+   18. TÉMOIGNAGES
+   ===================================================================== */
+.quote{position:relative;padding-top:2.4rem}
+.quote .icon-quote{position:absolute;top:1.1rem;left:clamp(1.4rem,3vw,2.1rem);width:2.2rem;height:2.2rem;color:var(--navy-soft)}
+.quote blockquote{margin:0 0 1rem;font-size:1.04rem;line-height:1.6;color:var(--card-text)}
+.quote figcaption{display:flex;align-items:center;gap:.8rem}
+.quote .avatar{width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--sky);display:grid;place-items:center;font-weight:700;flex:none}
+.quote .who b{display:block;color:var(--card-head)}
+.quote .who small{color:var(--card-text-soft)}
+
+
+/* =====================================================================
+   19. PIED DE PAGE (minimal, façon maquette)
+   ===================================================================== */
+.site-footer{padding-block:clamp(2.5rem,6vw,4rem) 1.6rem;text-align:center;border-top:1px solid var(--border-light);margin-top:clamp(2rem,5vw,4rem)}
+.footer-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.6rem;margin-bottom:.6rem;color:var(--text-soft);font-size:.9rem}
+.footer-contact a{color:var(--sky);text-decoration:none;font-weight:700}
+.footer-contact a:hover{text-decoration:underline}
+.footer-copy{color:var(--text);font-weight:700}
+.footer-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.2rem;margin-top:1rem;font-size:.85rem}
+.footer-nav a{color:var(--text-soft);text-decoration:none}
+.footer-nav a:hover{color:var(--sky);text-decoration:underline}
+
+
+/* =====================================================================
+   20. ICÔNES
+   ===================================================================== */
+.icon{width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+
+/* =====================================================================
+   21. ANIMATIONS (apparition au scroll, parallaxe) : sans JavaScript
+   ===================================================================== */
+/* Les éléments .reveal apparaissent en douceur au chargement de la page
+   (petit fondu + glissement). Tout en CSS, sans JavaScript. */
+.reveal{animation:apparition .7s ease both}
+@keyframes apparition{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.reveal--scale{animation:apparitionZoom .7s ease both}
+@keyframes apparitionZoom{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
+
+/* petite flèche qui bouge sur la page d'accueil */
+.home-arrow{animation:bob 1.9s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.globe .spin{animation:turn 70s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+
+/* si la personne préfère réduire les animations, on affiche tout direct */
+@media (prefers-reduced-motion:reduce){
+  .reveal,.reveal--scale{animation:none;opacity:1;transform:none}
+  .home-arrow,.globe .spin{animation:none}
+}
+
+
+/* =====================================================================
+   22. RESPONSIVE
+   ===================================================================== */
+@media (min-width:40em){
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .proj-grid{grid-template-columns:1fr 1fr}
+}
+@media (min-width:60em){
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .home-hero__inner{grid-template-columns:1fr 1fr}
+  .home-hero__text{text-align:left}
+  .home-arrow{margin-inline:0}
+  .home-portrait{justify-self:start}
+  .hub{grid-template-columns:repeat(3,1fr)}
+  .skills-grid{grid-template-columns:1fr 1fr}
+  .sports-grid{grid-template-columns:repeat(4,1fr)}
+  .contact-grid{grid-template-columns:1.2fr .8fr}
+  .def-grid.cols-4{grid-template-columns:repeat(4,1fr)}
+  .def-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+
+  /* Barre de nav : une seule ligne, répartie */
+  .navbar{flex-wrap:nowrap;justify-content:space-between;gap:1rem}
+  .nav-items{flex-wrap:nowrap;justify-content:flex-end;gap:clamp(.8rem,1.8vw,1.8rem)}
+}
+@media (min-width:80em){
+  .proj-grid{grid-template-columns:1fr 1fr}
+}
+
+/* Cartes projets : titre + portrait sur la page projets en 2 colonnes dès 48em */
+@media (min-width:48em){
+  .page-head--with-photo{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+}
+
+
+/* =====================================================================
+   23. IMPRESSION
+   ===================================================================== */
+@media print{
+  .site-header,.site-footer,.home-arrow,.btn-row,.skip-link{display:none!important}
+  body{background:#fff;color:#000}
+  .card,.t-card,.tl-card,.pcard,.proj-card,.feature,.vcard{box-shadow:none;border:1px solid #ccc;background:#fff!important;color:#000!important;break-inside:avoid}
+  .page-title,.hero-name,.card-title,.t-card h3,.tl-card h3{color:#000!important;border-color:#000!important}
+  a{color:#000!important}
+}
+
+
+/* =====================================================================
+   24. EN-TÊTE DE PAGE (titre + portrait) : pages intérieures
+   ===================================================================== */
+.page-head{padding-block:clamp(1.8rem,5vw,3rem) clamp(1rem,3vw,1.6rem)}
+.page-head__inner{display:grid;grid-template-columns:1fr;gap:1.4rem;align-items:center}
+.page-head__media{justify-self:start}
+.page-head__media img{width:clamp(96px,14vw,140px);height:clamp(96px,14vw,140px);border-radius:50%;
+  object-fit:cover;border:4px solid rgba(209,241,250,.4)}
+@media (min-width:48em){
+  .page-head__inner{grid-template-columns:1fr auto}
+  .page-head__media{justify-self:end}
+}
+
+
+/* =====================================================================
+   24. AMÉLIORATIONS UX : refonte Compétences / Expériences / Projets,
+       page Cognitique, carte des voyages.
+   ===================================================================== */
+
+/* empêche le scroll de la page quand la fenêtre projet est ouverte */
+.no-scroll{overflow:hidden}
+
+/* Petit intro/lead réutilisable + séparateur de section */
+.sec-intro{max-width:62ch}
+.section-rule{display:flex;align-items:center;gap:1rem;margin:clamp(2rem,5vw,3rem) 0 1.5rem}
+.section-rule::before,.section-rule::after{content:"";height:1px;flex:1;background:var(--border-light)}
+.section-rule h2{margin:0;font-size:clamp(1.3rem,2.4vw,1.7rem);color:var(--title);white-space:nowrap}
+
+
+/* =====================================================================
+   24.1 : COMPÉTENCES : jauges animées, niveaux, micro-interactions
+   ===================================================================== */
+.skill-block{margin-top:1.1rem;display:grid;gap:.85rem}
+.skillbar{--lvl:0}
+.skillbar__top{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;margin-bottom:.32rem}
+.skillbar__name{font-weight:700;color:var(--card-head)}
+.skillbar__lvl{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--navy-soft)}
+.skillbar__track{height:10px;border-radius:var(--r-pill);background:rgba(30,73,102,.12);overflow:hidden}
+.skillbar__fill{height:100%;border-radius:var(--r-pill);
+  background:linear-gradient(90deg,var(--navy-soft),var(--navy));
+  animation:remplissage 1.1s cubic-bezier(.2,.7,.3,1) both}
+@keyframes remplissage{from{width:0}}
+@media (prefers-reduced-motion:reduce){.skillbar__fill{animation:none}}
+
+.lang-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem}
+.lang-flag{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--navy);color:var(--sky);font-weight:700;font-size:.82rem}
+.cefr{display:inline-flex;gap:3px;margin-left:auto}
+.cefr i{width:10px;height:18px;border-radius:3px;background:rgba(30,73,102,.16)}
+.cefr i.on{background:var(--navy)}
+
+.skill-card{position:relative;overflow:hidden}
+.skill-card .card-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:var(--navy);color:var(--sky);margin-bottom:.7rem}
+.skill-card .card-ico .icon{width:26px;height:26px}
+.skill-card .card-title{display:flex;align-items:center;gap:.5rem}
+.human-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.human-chips .chip{transition:transform var(--t-fast),background var(--t-fast)}
+.human-chips .chip:hover{transform:translateY(-2px);background:var(--sky-soft)}
+.cert-badge{display:inline-flex;align-items:center;gap:.5rem;margin-top:.9rem;padding:.45rem .9rem;
+  border-radius:var(--r-pill);background:var(--navy);color:var(--sky);font-weight:700;font-size:.85rem}
+.cert-badge .icon{width:1.1em;height:1.1em}
+
+
+/* =====================================================================
+   24.2 : EXPÉRIENCES : timeline premium
+   ===================================================================== */
+.timeline{position:relative;display:grid;gap:clamp(1.4rem,3vw,2.1rem);margin-top:1rem}
+.timeline::before{content:"";position:absolute;left:18px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(var(--sky),rgba(209,241,250,.15));border-radius:2px}
+.tl-item{position:relative;padding-left:54px}
+.tl-dot{position:absolute;left:9px;top:4px;width:20px;height:20px;border-radius:50%;
+  background:var(--navy);border:3px solid var(--sky);box-shadow:0 0 0 4px rgba(209,241,250,.12);
+  display:grid;place-items:center;transition:transform var(--t),box-shadow var(--t)}
+.tl-dot .icon{width:11px;height:11px;color:var(--sky)}
+.tl-item:hover .tl-dot{transform:scale(1.15);box-shadow:0 0 0 7px rgba(209,241,250,.18)}
+.tl-card{background:var(--card-bg);color:var(--card-text);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-card);padding:clamp(1.2rem,2.6vw,1.7rem);
+  transition:transform var(--t),box-shadow var(--t)}
+.tl-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tl-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.tl-period{font-weight:700;color:var(--navy);font-size:1.02rem}
+.tl-place{font-size:.82rem;color:var(--card-text-soft)}
+.tl-tag{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+  padding:.16rem .6rem;border-radius:var(--r-pill);background:var(--navy);color:var(--sky)}
+.tl-card h3{color:var(--card-head);margin:.1rem 0 .6rem;text-transform:none;font-size:1.12rem}
+.tl-card .list li{color:var(--card-text-soft)}
+.tl-card .xp-callout{color:var(--card-head)}
+.tl-card .xp-callout .icon{color:var(--navy)}
+@media (max-width:30em){.tl-item{padding-left:46px}.timeline::before{left:15px}.tl-dot{left:6px}}
+
+
+/* =====================================================================
+   24.3 : PAGE PROJETS : navigation + cartes dépliables (<details>)
+   ===================================================================== */
+/* petits liens pour sauter à une catégorie */
+.pjump{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1.4rem 0 .6rem}
+.pjump a{font-weight:700;font-size:.86rem;text-decoration:none;
+  padding:.42rem .95rem;border-radius:var(--r-pill);
+  background:rgba(235,233,225,.08);color:var(--text);border:1px solid var(--border-light);
+  transition:background .2s,border-color .2s,transform .2s}
+.pjump a:hover{transform:translateY(-2px);border-color:var(--sky);background:rgba(235,233,225,.16)}
+
+.proj-cat{margin-top:2.2rem}
+.proj-cat__title{display:flex;align-items:center;gap:.6rem;color:var(--title);
+  font-size:clamp(1.2rem,2.4vw,1.6rem);margin:0 0 1rem;padding-bottom:.5rem;
+  border-bottom:2px solid var(--accent,#1E4966)}
+.proj-cat__title .icon{width:1.2em;height:1.2em;color:var(--accent,#1E4966)}
+
+.pgrid{display:grid;gap:clamp(1rem,2.4vw,1.5rem);grid-template-columns:1fr}
+
+/* une carte projet : on clique pour la RETOURNER (case à cocher CSS, sans JS) */
+.pcard{position:relative;perspective:1600px}
+/* la case à cocher est masquée mais reste activable au clavier (Tab + Espace) */
+.pcard__toggle{position:absolute;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.pcard__flip{position:relative;min-height:430px;transform-style:preserve-3d;
+  transition:transform .6s cubic-bezier(.2,.7,.3,1), min-height .45s ease}
+.pcard__toggle:checked ~ .pcard__flip{transform:rotateY(180deg)}
+.pcard__toggle:focus-visible ~ .pcard__flip{outline:3px solid var(--focus-on-light);outline-offset:3px;border-radius:var(--r-lg)}
+
+/* Carte retournée : elle grandit SUR PLACE dans la grille (pleine largeur
+   + plus de hauteur) pour laisser plus de place au détail ; les autres
+   cartes se décalent naturellement autour, sans JavaScript. */
+.pcard:has(.pcard__toggle:checked){
+  grid-column:1 / -1;
+}
+.pcard:has(.pcard__toggle:checked) .pcard__flip{
+  min-height:clamp(500px, 74vh, 760px);
+}
+
+.pcard__face{position:absolute;inset:0;display:flex;flex-direction:column;
+  border-radius:var(--r-lg);box-shadow:var(--shadow-card);overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pcard__front{background:var(--card-bg);color:var(--card-text);padding:clamp(1.2rem,2.6vw,1.6rem)}
+.pcard__front::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent,#1E4966)}
+.pcard__back{background:linear-gradient(150deg,var(--navy),var(--navy-darker));color:var(--text);
+  transform:rotateY(180deg)}
+
+/* zone cliquable transparente qui couvre toute la face avant */
+.pcard__flip-btn{position:absolute;inset:0;cursor:pointer}
+
+.pcard__cat{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--accent,#1E4966);margin-bottom:.35rem}
+.pcard__year{align-self:flex-start;font-size:.74rem;font-weight:700;letter-spacing:.05em;
+  padding:.16rem .6rem;border-radius:var(--r-pill);background:rgba(30,73,102,.1);color:var(--navy);margin-bottom:.5rem}
+.pcard__title{color:var(--card-head);font-size:1.1rem;line-height:1.25;margin:0 0 .5rem;text-transform:none}
+.pcard__teaser{color:var(--card-text-soft);font-size:.92rem;margin:0 0 .8rem}
+.pcard__tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto}
+.pcard__hint{margin-top:.9rem;font-size:.78rem;font-weight:700;color:var(--navy-soft);
+  display:inline-flex;align-items:center;gap:.35rem;position:relative;z-index:1}
+.pcard__hint .icon{width:1em;height:1em}
+
+/* face arrière : barre de titre + zone défilante */
+.pcard__back-bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.85rem 1rem;border-bottom:1px solid rgba(209,241,250,.18);flex:none}
+.pcard__back-title{font-weight:700;color:var(--sky);font-size:.95rem}
+.pcard__back-close{cursor:pointer;font-size:.8rem;font-weight:700;color:var(--text);white-space:nowrap;
+  background:rgba(235,233,225,.1);border:1px solid var(--border-light);border-radius:var(--r-pill);padding:.3rem .75rem}
+.pcard__back-close:hover{background:rgba(235,233,225,.22)}
+.pcard__back-scroll{flex:1;overflow:auto;padding:1rem clamp(1rem,2.4vw,1.4rem) 1.2rem}
+
+/* sections de détail (sur fond foncé) */
+.pmd-sec{margin-bottom:1.1rem}
+.pmd-sec h4{display:flex;align-items:center;gap:.5rem;font-size:.78rem;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--sky);margin:0 0 .4rem}
+.pmd-sec h4 .icon{width:1.05em;height:1.05em;color:var(--sky)}
+.pmd-sec p{margin:0;color:var(--text-soft)}
+.pmd-sec ul{margin:0;padding-left:1.15rem;display:grid;gap:.3rem;color:var(--text-soft)}
+.pmd-sec .tags{margin-top:.2rem}
+.pcard__back .tag{background:rgba(235,233,225,.12);color:var(--text);border-color:transparent}
+
+/* EMPLACEMENT pour une image ou un PDF (à compléter dans le HTML) */
+.pcard__media{margin-top:.6rem;min-height:200px;border:2px dashed rgba(209,241,250,.4);
+  border-radius:var(--r);display:grid;place-items:center;padding:.6rem;text-align:center}
+.pcard__media img,.pcard__media embed,.pcard__media iframe,.pcard__media object,.pcard__media video{
+  width:100%;height:auto;min-height:280px;border:0;border-radius:var(--r);display:block}
+.pcard__media-hint{display:inline-flex;align-items:center;gap:.4rem;color:var(--text-soft);font-size:.84rem}
+.pcard__media-hint .icon{width:1.1em;height:1.1em}
+
+
+/* =====================================================================
+   24.4 : PAGE COGNITIQUE : pédagogique & interactive
+   ===================================================================== */
+.cog-hero{text-align:center;max-width:70ch;margin-inline:auto}
+.cog-tagline{font-size:clamp(1.2rem,2.6vw,1.7rem);line-height:1.4;color:var(--text);margin:1rem 0}
+.cog-tagline b{color:var(--sky)}
+
+/* Schéma humain ↔ interface ↔ machine */
+.cog-schema{display:grid;place-items:center;margin:clamp(1.5rem,4vw,2.6rem) 0}
+.cog-schema svg{width:min(100%,760px);height:auto}
+.cog-schema .node-label{font-family:var(--font-body);font-weight:700}
+.cog-flow{stroke-dasharray:6 8}
+@media (prefers-reduced-motion:no-preference){
+  .cog-flow{animation:cogdash 1.4s linear infinite}
+  @keyframes cogdash{to{stroke-dashoffset:-28}}
+}
+
+/* Grille "à quoi ça sert" */
+.cog-use{display:grid;gap:1rem;grid-template-columns:1fr}
+.cog-use .card{padding:clamp(1.2rem,2.6vw,1.6rem)}
+.cog-use .u-ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:var(--navy);color:var(--sky);margin-bottom:.6rem}
+.cog-use .u-ico .icon{width:26px;height:26px}
+.cog-use h3{color:var(--card-head);font-size:1.05rem;margin:.1rem 0 .4rem;text-transform:none}
+.cog-use p{color:var(--card-text-soft);font-size:.94rem;margin:0}
+
+/* Domaines : cartes interactives qui se déplient */
+.cog-domains{display:grid;gap:.9rem;grid-template-columns:1fr;margin-top:1rem}
+details.acc{background:var(--card-bg);color:var(--card-text);border-radius:var(--r);
+  box-shadow:var(--shadow-soft);overflow:hidden;transition:box-shadow var(--t)}
+details.acc[open]{box-shadow:var(--shadow-card)}
+details.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.9rem;
+  padding:1rem clamp(1rem,2.4vw,1.4rem);font-weight:700;color:var(--card-head)}
+details.acc summary::-webkit-details-marker{display:none}
+.acc-ico{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:var(--navy);color:var(--sky);transition:transform var(--t)}
+.acc-ico .icon{width:23px;height:23px}
+details.acc[open] .acc-ico{transform:rotate(-6deg) scale(1.06)}
+.acc-chev{margin-left:auto;transition:transform var(--t);color:var(--navy-soft)}
+details.acc[open] .acc-chev{transform:rotate(180deg)}
+.acc-body{padding:0 clamp(1rem,2.4vw,1.4rem) 1.1rem 4.6rem;color:var(--card-text-soft)}
+.acc-body p{margin:.1rem 0 .5rem}
+.acc-body .ex{display:inline-flex;align-items:flex-start;gap:.45rem;font-size:.9rem;
+  background:rgba(30,73,102,.06);border-radius:10px;padding:.5rem .7rem;margin-top:.4rem}
+@media (max-width:30em){.acc-body{padding-left:1.2rem}}
+
+/* Comparaison visuelle avant / après */
+.cog-compare{display:grid;gap:1rem;grid-template-columns:1fr}
+.cmp{border-radius:var(--r-lg);padding:1.3rem;box-shadow:var(--shadow-card)}
+.cmp h4{display:flex;align-items:center;gap:.5rem;margin:0 0 .7rem;font-size:1rem}
+.cmp.bad{background:#f6e9e6;color:#6b2b1d}
+.cmp.bad h4{color:#a23b22}
+.cmp.good{background:#e7f3ec;color:#1d5236}
+.cmp.good h4{color:#1d7a4c}
+.cmp ul{margin:0;padding-left:1.15rem;display:grid;gap:.35rem;font-size:.94rem}
+
+/* Timeline cognitive */
+.cog-tl{position:relative;margin-top:1rem;display:grid;gap:1.1rem}
+.cog-tl::before{content:"";position:absolute;left:70px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(var(--sky),rgba(209,241,250,.15))}
+.cog-tl li{position:relative;display:grid;grid-template-columns:60px 1fr;gap:1.2rem;align-items:start}
+.cog-tl .yr{text-align:right;font-weight:700;color:var(--sky);padding-top:.1rem}
+.cog-tl .ev{background:var(--card-bg);color:var(--card-text);border-radius:var(--r);
+  padding:.85rem 1.1rem;box-shadow:var(--shadow-soft);transition:transform var(--t)}
+.cog-tl .ev:hover{transform:translateX(4px)}
+.cog-tl .ev b{color:var(--card-head)}
+.cog-tl .ev p{margin:.2rem 0 0;color:var(--card-text-soft);font-size:.92rem}
+.cog-tl li::before{content:"";position:absolute;left:64px;top:6px;width:14px;height:14px;border-radius:50%;
+  background:var(--navy);border:3px solid var(--sky)}
+@media (max-width:34em){
+  .cog-tl::before{left:8px}.cog-tl li{grid-template-columns:1fr;gap:.3rem;padding-left:30px}
+  .cog-tl .yr{text-align:left}.cog-tl li::before{left:2px;top:4px}
+}
+
+/* La cognitique au quotidien */
+.daily-grid{display:grid;gap:.9rem;grid-template-columns:repeat(2,1fr);margin-top:1rem}
+.daily{background:var(--card-bg);color:var(--card-text);border-radius:var(--r);padding:1.05rem;
+  box-shadow:var(--shadow-soft);transition:transform var(--t),box-shadow var(--t)}
+.daily:hover{transform:translateY(-4px);box-shadow:var(--shadow-card)}
+.daily .d-ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+  background:var(--sky);color:var(--navy);margin-bottom:.5rem}
+.daily .d-ico .icon{width:22px;height:22px}
+.daily b{color:var(--card-head);display:block;font-size:.98rem}
+.daily span{color:var(--card-text-soft);font-size:.88rem}
+
+/* Q/R pédagogiques */
+.cog-faq{display:grid;gap:.8rem;margin-top:1rem}
+
+/* Stat / infographie */
+.cog-stats{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr);margin-top:1.2rem}
+.cog-stat{background:linear-gradient(150deg,var(--navy),var(--navy-darker));color:var(--text);
+  border-radius:var(--r-lg);padding:1.4rem;text-align:center;box-shadow:var(--shadow-card)}
+.cog-stat b{display:block;font-family:var(--font-display);font-size:2.3rem;color:var(--sky);line-height:1}
+.cog-stat span{font-size:.9rem;color:var(--text-soft)}
+@media (max-width:40em){.cog-stats{grid-template-columns:1fr}.daily-grid{grid-template-columns:1fr 1fr}}
+
+
+/* =====================================================================
+   24.5 : CARTE DES VOYAGES (simple)
+   ===================================================================== */
+.map{margin-top:1.2rem;background:radial-gradient(120% 120% at 30% 20%,#23597a,#10293a);
+  border-radius:var(--r-lg);padding:1.2rem;box-shadow:var(--shadow);border:1px solid var(--border-light)}
+.map svg{display:block;width:100%;height:auto}
+.map-land{fill:#2c5f81;stroke:#cfeefb;stroke-opacity:.3;stroke-width:1}
+
+/* les points sur la carte */
+.map-pin{cursor:pointer}
+.map-pin circle{fill:var(--sky);stroke:#0f2a3c;stroke-width:1.5;transition:fill .2s}
+.map-pin:hover circle,.map-pin:focus circle{fill:#ffd56b;stroke:#7a5200}
+
+/* le nom de la ville : caché, montré au survol (tout en CSS) */
+.map-name{fill:#fff;font-family:var(--font-body);font-weight:700;font-size:15px;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+  paint-order:stroke;stroke:#0f2a3c;stroke-width:4px;stroke-linejoin:round}
+.map-pin:hover .map-name,.map-pin:focus .map-name{opacity:1}
+
+/* petite légende sous la carte */
+.map-legend{text-align:center;color:var(--text-soft);margin-top:1rem;font-size:.92rem}
+
+
+/* =====================================================================
+   24.6 : RESPONSIVE des nouveaux blocs
+   ===================================================================== */
+@media (min-width:48em){
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+  .cog-use{grid-template-columns:repeat(2,1fr)}
+  .cog-compare{grid-template-columns:1fr 1fr}
+}
+@media (min-width:62em){
+  .pgrid{grid-template-columns:repeat(3,1fr)}
+  .cog-use{grid-template-columns:repeat(3,1fr)}
+  .daily-grid{grid-template-columns:repeat(3,1fr)}
+}
