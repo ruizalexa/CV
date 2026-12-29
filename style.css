@@ -36,16 +36,16 @@
 /* =====================================================================
    01. POLICES
    « Luciole » (conçue pour les malvoyants) pour TOUT le texte de lecture.
-   Les fichiers se placent dans assets/fonts/ (voir le README). À défaut,
+   Les fichiers se placent dans documents/fonts/ (voir le README). À défaut,
    une pile de secours lisible prend le relais.
    Les grands TITRES utilisent un sérif classique pour reproduire la
    maquette ; pour revenir au tout-Luciole, il suffit de mettre
    --font-display: var(--font-body).
    ===================================================================== */
-@font-face{font-family:"Luciole";src:url("assets/fonts/Luciole-Regular.woff2") format("woff2"),url("assets/fonts/Luciole-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Luciole";src:url("assets/fonts/Luciole-Bold.woff2") format("woff2"),url("assets/fonts/Luciole-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Luciole";src:url("assets/fonts/Luciole-Italic.woff2") format("woff2"),url("assets/fonts/Luciole-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Luciole";src:url("assets/fonts/Luciole-BoldItalic.woff2") format("woff2"),url("assets/fonts/Luciole-BoldItalic.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Luciole";src:url("documents/fonts/Luciole-Regular.woff2") format("woff2"),url("documents/fonts/Luciole-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Luciole";src:url("documents/fonts/Luciole-Bold.woff2") format("woff2"),url("documents/fonts/Luciole-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Luciole";src:url("documents/fonts/Luciole-Italic.woff2") format("woff2"),url("documents/fonts/Luciole-Italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Luciole";src:url("documents/fonts/Luciole-BoldItalic.woff2") format("woff2"),url("documents/fonts/Luciole-BoldItalic.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
 
 
 /* =====================================================================
@@ -724,6 +724,20 @@ p{text-wrap:pretty}
   background:rgba(235,233,225,.08);color:var(--text);border:1px solid var(--border-light);
   transition:background .2s,border-color .2s,transform .2s}
 .pjump a:hover{transform:translateY(-2px);border-color:var(--sky);background:rgba(235,233,225,.16)}
+.pjump[hidden],#project-results .proj-cat[hidden],#project-results .pcard[hidden]{display:none!important}
+
+.project-collections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1.4rem 0}
+.project-collection{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;min-height:9.5rem;
+  padding:1rem .75rem;border:1px solid var(--border-light);border-radius:var(--r-lg);
+  background:rgba(235,233,225,.08);color:var(--text);font:inherit;font-weight:700;text-align:center;cursor:pointer;
+  transition:transform var(--t-fast),background var(--t-fast),border-color var(--t-fast),box-shadow var(--t-fast)}
+.project-collection:hover,.project-collection:focus-visible{transform:translateY(-3px);border-color:var(--sky);background:rgba(235,233,225,.16)}
+.project-collection[aria-pressed="true"]{background:var(--beige);color:var(--navy);border-color:var(--beige);box-shadow:var(--shadow-soft)}
+.project-collection:focus-visible{outline-color:var(--focus-on-dark)}
+.project-collection[aria-pressed="true"]:focus-visible{outline-color:var(--focus-on-light)}
+.project-collection__icon{width:3rem;height:3rem;object-fit:contain;filter:brightness(0) invert(1)}
+.project-collection[aria-pressed="true"] .project-collection__icon{filter:none}
+.project-empty{margin:2rem 0;padding:1.25rem;border:1px solid var(--border-light);border-radius:var(--r);text-align:center;color:var(--text-soft)}
 
 .proj-cat{margin-top:2.2rem}
 .proj-cat__title{display:flex;align-items:center;gap:.6rem;color:var(--title);
@@ -808,6 +822,14 @@ p{text-wrap:pretty}
 .cog-hero{text-align:center;max-width:70ch;margin-inline:auto}
 .cog-tagline{font-size:clamp(1.2rem,2.6vw,1.7rem);line-height:1.4;color:var(--text);margin:1rem 0}
 .cog-tagline b{color:var(--sky)}
+.cog-folders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.5rem 1rem}
+.cog-folder{position:relative;display:grid;place-items:center;min-height:11rem;margin-top:.8rem;padding:1.5rem;
+  border:1px solid var(--border-card);border-radius:var(--r-sm) var(--r) var(--r) var(--r);
+  background:linear-gradient(145deg,var(--card-bg-2),var(--card-bg));color:var(--card-text);
+  box-shadow:var(--shadow-soft);text-align:center;text-decoration:none}
+.cog-folder h2{color:var(--card-head);font-family:var(--font-display);font-size:clamp(1.4rem,2.5vw,1.8rem)}
+.cog-folder[href]{transition:transform var(--t-fast),box-shadow var(--t-fast)}
+.cog-folder[href]:hover,.cog-folder[href]:focus-visible{transform:translateY(-3px);box-shadow:var(--shadow-card)}
 
 /* Schéma humain ↔ interface ↔ machine */
 .cog-schema{display:grid;place-items:center;margin:clamp(1.5rem,4vw,2.6rem) 0}
@@ -890,6 +912,48 @@ details.acc[open] .acc-chev{transform:rotate(180deg)}
 /* Q/R pédagogiques */
 .cog-faq{display:grid;gap:.8rem;margin-top:1rem}
 
+/* Navigation thématique des conférences de cognitique */
+.cog-tabs{display:grid;grid-template-columns:1fr;gap:.75rem;margin:1.4rem 0}
+.cog-tabs__group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.cog-tabs__title{grid-column:1/-1;color:var(--sky);font-size:.86rem;text-transform:uppercase;letter-spacing:.09em;margin:.2rem 0}
+.cog-tab{display:flex;align-items:center;gap:.75rem;min-height:72px;padding:.75rem .85rem;
+  border:1px solid var(--border-light);border-radius:var(--r);background:rgba(235,233,225,.08);
+  color:var(--text);text-decoration:none;transition:transform var(--t-fast),background var(--t-fast),border-color var(--t-fast),box-shadow var(--t-fast)}
+.cog-tab:hover,.cog-tab:focus-visible{transform:translateY(-3px);border-color:var(--sky);background:rgba(235,233,225,.16);box-shadow:var(--shadow-soft)}
+.cog-tab__number{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:var(--sky);color:var(--navy);font-family:var(--font-display);font-size:1.05rem;font-weight:700}
+.cog-tab__text{line-height:1.25;font-size:.88rem;font-weight:700}
+.cog-tab[aria-current="page"]{background:var(--beige);color:var(--navy);border-color:var(--beige);box-shadow:var(--shadow-soft)}
+.cog-tab[aria-current="page"] .cog-tab__number{background:var(--navy);color:var(--sky)}
+
+.cog-grid{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.2rem}
+.cog-card{height:auto;display:flex;flex-direction:column}
+.cog-card__number{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;
+  border-radius:50%;background:var(--navy);color:var(--sky);font-family:var(--font-display);font-weight:700;margin-bottom:.8rem}
+.cog-card h3{font-size:clamp(1.05rem,1.4vw,1.24rem);margin-bottom:.45rem}
+.cog-card p{margin:0 0 1rem}
+.cog-card .btn{align-self:flex-start;margin-top:auto}
+
+.cog-article{max-width:920px;margin-inline:auto}
+.cog-article h1{font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.7rem);color:var(--card-head);margin-bottom:1rem}
+.cog-article h2{font-family:var(--font-display);font-size:clamp(1.35rem,2.5vw,1.8rem);color:var(--card-head);margin:1.5rem 0 .6rem}
+.cog-article table{width:100%;border-collapse:collapse;margin:.8rem 0;overflow:hidden;border-radius:var(--r-sm)}
+.cog-article th,.cog-article td{padding:.65rem .75rem;border:1px solid var(--border-card);text-align:left}
+.cog-article th{background:var(--navy);color:var(--sky)}
+.cog-conference{margin-top:1.8rem;padding-top:1rem;border-top:1px solid var(--border-card);color:var(--card-text-soft);font-size:.9rem}
+.cog-breadcrumb{margin:0 0 .85rem;font-size:.9rem}
+.cog-breadcrumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .65rem;list-style:none;padding:0;margin:0}
+.cog-breadcrumb li+li::before{content:"/";margin-right:.65rem;color:var(--text-soft)}
+.cog-breadcrumb a{color:var(--sky);font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.cog-breadcrumb a:hover{color:var(--beige)}
+.cog-breadcrumb [aria-current="page"]{color:var(--text-soft)}
+.cog-pager{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.2rem}
+.cog-pager a{min-height:58px;display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:.65rem 1rem;border-radius:var(--r);background:var(--beige);color:var(--navy);font-weight:700;text-decoration:none}
+.cog-pager a:last-child{justify-self:end}
+.cog-pager a:first-child{justify-self:start}
+.cog-pager a:hover,.cog-pager a:focus-visible{box-shadow:var(--shadow-soft);transform:translateY(-2px)}
+
 /* Stat / infographie */
 .cog-stats{display:grid;gap:1rem;grid-template-columns:repeat(3,1fr);margin-top:1.2rem}
 .cog-stat{background:linear-gradient(150deg,var(--navy),var(--navy-darker));color:var(--text);
@@ -927,11 +991,16 @@ details.acc[open] .acc-chev{transform:rotate(180deg)}
    ===================================================================== */
 @media (min-width:48em){
   .pgrid{grid-template-columns:repeat(2,1fr)}
+  .project-collections{grid-template-columns:repeat(4,minmax(0,1fr))}
   .cog-use{grid-template-columns:repeat(2,1fr)}
   .cog-compare{grid-template-columns:1fr 1fr}
+  .cog-tabs{grid-template-columns:repeat(4,1fr);align-items:start}
+  .cog-tabs__group{grid-template-columns:1fr}
+  .cog-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (min-width:62em){
   .pgrid{grid-template-columns:repeat(3,1fr)}
   .cog-use{grid-template-columns:repeat(3,1fr)}
   .daily-grid{grid-template-columns:repeat(3,1fr)}
+  .cog-grid{grid-template-columns:repeat(3,1fr)}
 }

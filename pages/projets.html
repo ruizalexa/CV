@@ -17,14 +17,14 @@
     <meta property="og:title" content="Projets : Alexandra Ruiz (développement, UX, data, cognitique)">
     <meta property="og:description" content="Le portfolio de projets d'Alexandra Ruiz : développement (React, C#, R), UX et ergonomie, ontologies et knowledge management, et projets pluridisciplinaires.">
     <meta property="og:url" content="https://alexandra-ruiz.fr/pages/projets.html">
-    <meta property="og:image" content="https://alexandra-ruiz.fr/assets/img/og-image.png">
+    <meta property="og:image" content="https://alexandra-ruiz.fr/documents/img/og-image.png">
     <meta property="og:image:alt" content="Alexandra Ruiz, élève ingénieure en sciences informatiques et humaines">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Projets : Alexandra Ruiz (développement, UX, data, cognitique)">
     <meta name="twitter:description" content="Le portfolio de projets d'Alexandra Ruiz : développement (React, C#, R), UX et ergonomie, ontologies et knowledge management, et projets pluridisciplinaires.">
-    <meta name="twitter:image" content="https://alexandra-ruiz.fr/assets/img/og-image.png">
+    <meta name="twitter:image" content="https://alexandra-ruiz.fr/documents/img/og-image.png">
     <link rel="stylesheet" href="../style.css">
   </head>
   <body>
@@ -125,6 +125,24 @@
     </section>
       <section class="section tight">
         <div class="container">
+          <div class="project-collections" role="group" aria-label="Filtrer les projets">
+            <button class="project-collection" type="button" data-project-filter="all" aria-pressed="true" aria-controls="project-results">
+              <img class="project-collection__icon" src="../documents/svg/projets.svg" alt="" width="48" height="48">
+              <span>Tous les projets</span>
+            </button>
+            <button class="project-collection" type="button" data-project-filter="school" aria-pressed="false" aria-controls="project-results">
+              <img class="project-collection__icon" src="../documents/svg/projets.svg" alt="" width="48" height="48">
+              <span>Projets scolaires</span>
+            </button>
+            <button class="project-collection" type="button" data-project-filter="first-year" aria-pressed="false" aria-controls="project-results">
+              <img class="project-collection__icon" src="../documents/svg/projets.svg" alt="" width="48" height="48">
+              <span>Première année ENSC</span>
+            </button>
+            <button class="project-collection" type="button" data-project-filter="second-year" aria-pressed="false" aria-controls="project-results">
+              <img class="project-collection__icon" src="../documents/svg/projets.svg" alt="" width="48" height="48">
+              <span>Deuxième année ENSC</span>
+            </button>
+          </div>
           <nav class="pjump" aria-label="Aller à  une catégorie">
             <a href="#cat-dev">Développement</a>
             <a href="#cat-km">Gestion des connaissances</a>
@@ -132,6 +150,8 @@
             <a href="#cat-ux">UX & Ergonomie</a>
             <a href="#cat-other">Autres</a>
           </nav>
+          <div id="project-results">
+            <p class="project-empty" id="project-empty" hidden aria-live="polite">Aucun projet ajouté en deuxième année ENSC pour le moment.</p>
         <section class="proj-cat" id="cat-dev">
           <h2 class="proj-cat__title" style="--accent:#1E4966"> Développement</h2>
           <div class="pgrid">
@@ -150,7 +170,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Application web d'affichage sur TV</span>
-                    <label class="pcard__back-close" for="proj-1">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-1"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4> Contexte</h4><p>Projet de développement web à  l'ENSC : concevoir un système d'affichage dynamique d'informations (image + texte) destiné à  un écran de TV.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Créer une interface utilisateur en React couplée à  une base MySQL</li><li>Insérer des contenus (image + texte) via une API codée en PHP</li><li>Afficher automatiquement les cours du jour : salles et enseignants du créneau en cours</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">React</span><span class="tag">MySQL</span><span class="tag">PHP</span><span class="tag">API</span><span class="tag">JavaScript</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Deux interfaces complémentaires : saisie et affichage temps réel</li><li>Mise à  jour automatique selon le créneau horaire</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Développement full-stack</span><span class="tag">Conception d'API</span><span class="tag">Modélisation de base de données</span></div></div>
@@ -176,7 +196,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Vaisseau spatial : C# / POO</span>
-                    <label class="pcard__back-close" for="proj-2">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-2"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet C# à  l'ENSC pour mettre en pratique la programmation orientée objet.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Concevoir des diagrammes UML</li><li>Développer un jeu console C# (.NET 9) avec héritage, classes abstraites et polymorphisme</li><li>Gérer le projet en binôme via GitHub</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">C#</span><span class="tag">.NET 9</span><span class="tag">UML</span><span class="tag">GitHub</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Jeu console fonctionnel à  l'architecture orientée objet</li><li>Travail collaboratif versionné</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Programmation orientée objet</span><span class="tag">Modélisation UML</span><span class="tag">Gestion de projet en binôme</span></div></div>
@@ -202,7 +222,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Labyrinthe : C#</span>
-                    <label class="pcard__back-close" for="proj-3">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-3"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet C# à  l'ENSC : développer un jeu console structuré sans POO.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Développer un jeu console C# sans POO (labyrinthe, torches, combats, objets)</li><li>Concevoir une interface console avec barre d'état (PV, torches, inventaire)</li><li>Gérer le projet en binôme via GitHub</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">C#</span><span class="tag">GitHub</span><span class="tag">Console</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Jeu jouable avec gestion d'état complète</li><li>Collaboration versionnée</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Programmation procédurale</span><span class="tag">Conception de jeu</span><span class="tag">Gestion de projet</span></div></div>
@@ -228,7 +248,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Ambiance-mètre : transdisciplinaire</span>
-                    <label class="pcard__back-close" for="proj-4">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-4"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <p class="pcard__teaser"><a href="https://alexandra205.github.io/Ambiance-metre/Pages/Accueil.html">Site de présentation</a></p>
@@ -263,7 +283,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Ontologie : volleyball</span>
-                    <label class="pcard__back-close" for="proj-5">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-5"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet de gestion des connaissances à  l'ENSC : formaliser le domaine du volleyball sous forme d'ontologie.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Concevoir une ontologie complète (~40 concepts primitifs et définis) sous Protégé</li><li>Modéliser hiérarchie, relations (domaines, co-domaines, propriétés fonctionnelles/transitives) et restrictions de cardinalité</li><li>Créer des instances et vérifier la cohérence via un raisonneur</li><li>Élaborer des requêtes SPARQL</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">Protégé</span><span class="tag">OWL</span><span class="tag">SPARQL</span><span class="tag">Raisonneur</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Ontologie cohérente validée par raisonneur</li><li>Requêtes SPARQL fonctionnelles</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Ingénierie des connaissances</span><span class="tag">Modélisation sémantique</span><span class="tag">Logique de description</span></div></div>
@@ -289,7 +309,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Tri de cartes : Instagram</span>
-                    <label class="pcard__back-close" for="proj-6">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-6"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet de gestion des connaissances et d'UX à  l'ENSC sur l'organisation mentale des utilisateurs.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Concevoir et faire passer deux types de tri de cartes (ouvert et fermé)</li><li>Analyser les données : matrice de propagation, matrice de similarité, arborescences</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">Tri de cartes</span><span class="tag">UX</span><span class="tag">KM</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Matrices de similarité et arborescences issues des données</li><li>Lecture de la structuration mentale des utilisateurs</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Méthodes UX</span><span class="tag">Analyse qualitative</span><span class="tag">Architecture de l'information</span></div></div>
@@ -315,7 +335,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Knowledge management : chantier médiéval</span>
-                    <label class="pcard__back-close" for="proj-7">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-7"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet de gestion des connaissances à  l'ENSC sur le Chantier médiéval de Guyenne.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Modéliser les connaissances (méthode OIDC : phénomènes, activités, concepts, tâches)</li><li>Conduire une enquête : jalons, rôles, grilles d'entretien, retranscription, analyse</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">KM</span><span class="tag">OIDC</span><span class="tag">Entretiens</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Cartographie des connaissances du chantier</li><li>Supports issus de l'enquête bénévoles</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Modélisation des connaissances</span><span class="tag">Conduite d'entretiens</span><span class="tag">Analyse qualitative</span></div></div>
@@ -346,7 +366,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Espérance de vie mondiale : R</span>
-                    <label class="pcard__back-close" for="proj-8">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-8"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet de statistiques à  l'ENSC sur un jeu de données mondial d'espérance de vie.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Réaliser statistiques descriptives, bivariées et visualisations (histogrammes, boxplots, scatterplots)</li><li>Conduire une ACP pour identifier les dimensions expliquant les variations d'espérance de vie</li><li>Mettre en œuvre des tests inférentiels (Shapiro-Wilk, t-test apparié, Wilcoxon) et les interpréter</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">R</span><span class="tag">RStudio</span><span class="tag">ACP</span><span class="tag">Stats</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Identification des facteurs structurants de l'espérance de vie</li><li>Interprétation rigoureuse des tests inférentiels</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Analyse de données</span><span class="tag">Statistiques inférentielles</span><span class="tag">Visualisation de données</span></div></div>
@@ -372,7 +392,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Monitoring humain : HRV</span>
-                    <label class="pcard__back-close" for="proj-9">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-9"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet à  l'ENSC mesurant des données physiologiques pour étudier la régulation autonome.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Mesurer la variabilité cardiaque (HRV) avec un capteur Polar H10 (repos, activité modérée, cohérence cardiaque)</li><li>Traiter les données sous Excel : moyenne RR, écart-type, pNN50, RMSSD</li><li>Comparer des conditions et analyser la régulation parasympathique/sympathique</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">Polar H10</span><span class="tag">Excel</span><span class="tag">HRV</span><span class="tag">Physiologie</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Indices HRV calculés (RR, pNN50, RMSSD)</li><li>Comparaison des états de régulation autonome</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Traitement de données physiologiques</span><span class="tag">Protocole expérimental</span><span class="tag">Analyse comparative</span></div></div>
@@ -403,7 +423,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Audit UX : sites marchands</span>
-                    <label class="pcard__back-close" for="proj-10">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-10"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet d'audit UX à  l'ENSC comparant la structure informationnelle de deux sites marchands.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Concevoir et faire passer un test utilisateur (IKEA vs BUT)</li><li>Évaluer la navigation : temps, erreurs, fil d'Ariane, critères objectifs et subjectifs</li><li>Analyser l'organisation sémantique : catégories, profondeur, cohérence, structure</li><li>Comparer les architectures et identifier forces/faiblesses</li><li>Proposer des modes d'organisation alternatifs (redesign conceptuel)</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">Test utilisateur</span><span class="tag">UX</span><span class="tag">Archi. de l'info</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Comparatif argumenté des deux architectures</li><li>Propositions de réorganisation</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Tests utilisateurs</span><span class="tag">Architecture de l'information</span><span class="tag">Analyse UX</span></div></div>
@@ -429,7 +449,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Cognition spatiale : réalité virtuelle</span>
-                    <label class="pcard__back-close" for="proj-11">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-11"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet de cognitique à  l'ENSC sur la mémoire spatiale en environnement virtuel.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Concevoir et tester un protocole expérimental en VR (mémoire visuo-spatiale)</li><li>Comparer deux stratégies d'encodage (références vs directions)</li><li>Collecter et analyser les données : temps, réussite, erreurs</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">VR</span><span class="tag">Protocole</span><span class="tag">Cognition</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Comparaison des stratégies d'encodage</li><li>Analyse des performances (temps, erreurs)</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Conception expérimentale</span><span class="tag">Sciences cognitives</span><span class="tag">Analyse de données</span></div></div>
@@ -452,7 +472,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Traçabilité du linge en ESAT : facteurs humains</span>
-                    <label class="pcard__back-close" for="proj-12">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-12"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet de facteurs humains à  l'ENSC : analyse ergonomique d'un poste en ESAT.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Étudier les contraintes physiques et cognitives du tri, de l'étiquetage et du traitement du linge</li><li>Élaborer une démarche d'intervention ergonomique (analyse documentaire, observations, entretiens, modélisation)</li><li>Proposer des solutions opérationnelles pour améliorer la traçabilité et réduire les erreurs</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">Ergonomie</span><span class="tag">Observations</span><span class="tag">Entretiens</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Diagnostic des contraintes du poste</li><li>Propositions de supports et procédures</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Analyse ergonomique</span><span class="tag">Intervention ergonomique</span><span class="tag">Modélisation de l'activité</span></div></div>
@@ -478,7 +498,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Analyse & refonte d'un site web : UX</span>
-                    <label class="pcard__back-close" for="proj-13">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-13"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet UX à  l'ENSC visant à  réduire la surcharge cognitive d'un site.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Analyser le design existant</li><li>Créer une maquette évitant la surcharge cognitive</li><li>Mobiliser les différents types d'attention</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">UX</span><span class="tag">Maquettage</span><span class="tag">Attention</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Maquette repensée pour alléger la charge cognitive</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Maquettage</span><span class="tag">Psychologie cognitive appliquée</span><span class="tag">Design d'interface</span></div></div>
@@ -504,7 +524,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Usages de Moodle : UX</span>
-                    <label class="pcard__back-close" for="proj-14">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-14"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet UX à  l'ENSC analysant les usages de la plateforme Moodle.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Concevoir un questionnaire (17 réponses) et mener des entretiens semi-directifs (4 participants)</li><li>Animer un focus group et réaliser des observations (grilles, protocole, organisation)</li><li>Analyser quantitativement et qualitativement usages, difficultés et attentes</li><li>Formuler des recommandations d'interface et d'organisation des contenus</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">CCU</span><span class="tag">UX</span><span class="tag">Entretiens</span><span class="tag">Focus group</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Diagnostic des usages et difficultés</li><li>Recommandations d'amélioration</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Conception centrée utilisateur</span><span class="tag">Méthodes mixtes</span><span class="tag">Analyse UX</span></div></div>
@@ -530,7 +550,7 @@
                 <div class="pcard__face pcard__back">
                 <div class="pcard__back-bar">
                   <span class="pcard__back-title">Recensement des stages : transpromotion</span>
-                  <label class="pcard__back-close" for="proj-15">â†© Retour</label>
+                  <label class="pcard__back-close" for="proj-15"> Retour</label>
                 </div>
                 <div class="pcard__back-scroll">
                   <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet transpromotion à  l'ENSC pour centraliser et visualiser les stages des étudiants.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Analyser le besoin utilisateur via focus groups et entretiens exploratoires</li><li>Réaliser une analyse centrée utilisateur (CCU) pour définir les fonctionnalités clés</li><li>Contribuer à  la conception d'une interface de centralisation et de visualisation des stages</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">CCU</span><span class="tag">UX</span><span class="tag">Conception</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Fonctionnalités clés définies</li><li>Concept d'interface de centralisation</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Analyse du besoin</span><span class="tag">Conception centrée utilisateur</span><span class="tag">Travail en grande équipe</span></div></div>
@@ -569,7 +589,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Projet international : Pérou</span>
-                    <label class="pcard__back-close" for="proj-16">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-16"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Projet international, interculturel et interdisciplinaire à  l'ENSC.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Rédiger un rapport comparatif en anglais (10 pages) sur les différences culturelles France/Pérou</li><li>Analyser des pratiques sociales, communicationnelles et comportementales à  partir de sources académiques</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">Anglais</span><span class="tag">Interculturel</span><span class="tag">Recherche</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Rapport comparatif documenté</li><li>Analyse interculturelle structurée</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Rédaction en anglais</span><span class="tag">Analyse interculturelle</span><span class="tag">Recherche documentaire</span></div></div>
@@ -580,7 +600,7 @@
                 </div>
               </div>
             </div>
-            <div class="pcard" style="--accent:#a05a2c">
+            <div class="pcard" data-project-scope="school" style="--accent:#a05a2c">
               <input class="pcard__toggle" type="checkbox" id="proj-17" aria-label="Voir le détail : Recyclage de l'eau par électrofloculation : TIPE">
               <div class="pcard__flip">
                 <div class="pcard__face pcard__front">
@@ -595,7 +615,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Recyclage de l'eau par électrofloculation : TIPE</span>
-                    <label class="pcard__back-close" for="proj-17">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-17"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>TIPE mené en classe préparatoire.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Mener des expériences chimiques utilisant l'électrolyse</li><li>Recycler des eaux usées contaminées par des effluents industriels</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">Chimie</span><span class="tag">Électrolyse</span><span class="tag">Prépa</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Démonstration du procédé d'électrofloculation</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Démarche expérimentale</span><span class="tag">Chimie appliquée</span><span class="tag">Rigueur scientifique</span></div></div>
@@ -606,7 +626,7 @@
                 </div>
               </div>
             </div>
-            <div class="pcard" style="--accent:#a05a2c">
+            <div class="pcard" data-project-scope="school" style="--accent:#a05a2c">
               <input class="pcard__toggle" type="checkbox" id="proj-18" aria-label="Voir le détail : Battle d'architecture en équipe">
               <div class="pcard__flip">
                 <div class="pcard__face pcard__front">
@@ -621,7 +641,7 @@
                 <div class="pcard__face pcard__back">
                   <div class="pcard__back-bar">
                     <span class="pcard__back-title">Battle d'architecture en équipe</span>
-                    <label class="pcard__back-close" for="proj-18">â†© Retour</label>
+                    <label class="pcard__back-close" for="proj-18"> Retour</label>
                   </div>
                   <div class="pcard__back-scroll">
                     <div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Contexte</h4><p>Concours d'architecture en équipe à  Perpignan.</p></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg> Objectifs</h4><ul><li>Réaliser une maquette de réaménagement des jardins du Palais des Rois de Majorque (66)</li><li>Travailler en équipe de quatre personnes</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg> Technologies & méthodes</h4><div class="tags"><span class="tag">Design</span><span class="tag">Maquette</span><span class="tag">Équipe</span></div></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg> Résultats</h4><ul><li>Maquette de réaménagement présentée</li></ul></div><div class="pmd-sec"><h4><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> Compétences mobilisées</h4><div class="tags"><span class="tag">Collaboration</span><span class="tag">Adaptation</span><span class="tag">Créativité</span></div></div>
@@ -634,6 +654,7 @@
             </div>
           </div>
         </section>
+          </div>
         </div>
       </section>
     </main>
@@ -653,6 +674,45 @@
         </nav>
       </div>
     </footer>
+    <script>
+      const projectFilters = document.querySelectorAll(".project-collection");
+      const projectCards = document.querySelectorAll("#project-results .pcard");
+      const projectCategories = document.querySelectorAll("#project-results .proj-cat");
+      const projectCategoryLinks = document.querySelectorAll(".pjump a");
+      const projectCategoryNav = document.querySelector(".pjump");
+      const projectEmptyState = document.querySelector("#project-empty");
+
+      projectFilters.forEach(function (filter) {
+        filter.addEventListener("click", function () {
+          const selectedScope = filter.dataset.projectFilter;
+          let visibleProjectCount = 0;
+
+          projectFilters.forEach(function (button) {
+            button.setAttribute("aria-pressed", String(button === filter));
+          });
+
+          projectCards.forEach(function (card) {
+            const scope = card.dataset.projectScope || "first-year";
+            const isVisible = selectedScope === "all" || scope === selectedScope;
+            card.hidden = !isVisible;
+            if (isVisible) visibleProjectCount += 1;
+          });
+
+          projectCategories.forEach(function (category) {
+            category.hidden = !category.querySelector(".pcard:not([hidden])");
+          });
+
+          projectCategoryLinks.forEach(function (link) {
+            const category = document.querySelector(link.getAttribute("href"));
+            link.hidden = category.hidden;
+          });
+          projectCategoryNav.hidden = !Array.from(projectCategoryLinks).some(function (link) {
+            return !link.hidden;
+          });
+          projectEmptyState.hidden = visibleProjectCount > 0;
+        });
+      });
+    </script>
   </body>
 </html>
 
